@@ -1,0 +1,398 @@
+[
+ {
+  "part": "mi2_cbramod",
+  "subject": 1,
+  "records": [
+   {
+    "subject": 1,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.75,
+     "bal_acc": 0.75,
+     "auc": 0.8595679012345679,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.75,
+      "bal_acc": 0.75,
+      "auc": 0.8595679012345679,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.7361111111111112,
+      "bal_acc": 0.7361111111111112,
+      "auc": 0.8597608024691358,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 22.01,
+     "int8_ms_1thread": 17.65
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.6736111111111112,
+     "bal_acc": 0.6736111111111112,
+     "auc": 0.7766203703703705,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 128.6,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 2,
+  "records": [
+   {
+    "subject": 2,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.7361111111111112,
+     "bal_acc": 0.7361111111111112,
+     "auc": 0.8030478395061729,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.7361111111111112,
+      "bal_acc": 0.7361111111111112,
+      "auc": 0.8030478395061729,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.7361111111111112,
+      "bal_acc": 0.7361111111111112,
+      "auc": 0.8121141975308641,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 23.62,
+     "int8_ms_1thread": 17.02
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.6041666666666666,
+     "bal_acc": 0.6041666666666666,
+     "auc": 0.6583719135802469,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 128.8,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 3,
+  "records": [
+   {
+    "subject": 3,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.8402777777777778,
+     "bal_acc": 0.8402777777777778,
+     "auc": 0.9166666666666667,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.8402777777777778,
+      "bal_acc": 0.8402777777777778,
+      "auc": 0.9166666666666667,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.8333333333333334,
+      "bal_acc": 0.8333333333333334,
+      "auc": 0.9131944444444445,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 18.98,
+     "int8_ms_1thread": 13.25
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.6944444444444444,
+     "bal_acc": 0.6944444444444444,
+     "auc": 0.8018904320987654,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 126.6,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 4,
+  "records": [
+   {
+    "subject": 4,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.7430555555555556,
+     "bal_acc": 0.7430555555555556,
+     "auc": 0.8406635802469135,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.7430555555555556,
+      "bal_acc": 0.7430555555555556,
+      "auc": 0.8406635802469135,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.7569444444444444,
+      "bal_acc": 0.7569444444444444,
+      "auc": 0.8422067901234568,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 21.05,
+     "int8_ms_1thread": 14.25
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.6458333333333334,
+     "bal_acc": 0.6458333333333333,
+     "auc": 0.7004243827160493,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 127.7,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 5,
+  "records": [
+   {
+    "subject": 5,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.8819444444444444,
+     "bal_acc": 0.8819444444444444,
+     "auc": 0.9589120370370371,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.8819444444444444,
+      "bal_acc": 0.8819444444444444,
+      "auc": 0.9589120370370371,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.8819444444444444,
+      "bal_acc": 0.8819444444444444,
+      "auc": 0.9604552469135803,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 18.45,
+     "int8_ms_1thread": 13.98
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.8333333333333334,
+     "bal_acc": 0.8333333333333334,
+     "auc": 0.9272762345679012,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 126.8,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 6,
+  "records": [
+   {
+    "subject": 6,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.8333333333333334,
+     "bal_acc": 0.8333333333333334,
+     "auc": 0.8948688271604939,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.8333333333333334,
+      "bal_acc": 0.8333333333333334,
+      "auc": 0.8948688271604939,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.8333333333333334,
+      "bal_acc": 0.8333333333333333,
+      "auc": 0.8919753086419753,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 19.57,
+     "int8_ms_1thread": 14.72
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.625,
+     "bal_acc": 0.625,
+     "auc": 0.7038966049382717,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 124.8,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 7,
+  "records": [
+   {
+    "subject": 7,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.7777777777777778,
+     "bal_acc": 0.7777777777777778,
+     "auc": 0.8919753086419754,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.7777777777777778,
+      "bal_acc": 0.7777777777777778,
+      "auc": 0.8919753086419754,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.7777777777777778,
+      "bal_acc": 0.7777777777777778,
+      "auc": 0.8900462962962963,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 19.45,
+     "int8_ms_1thread": 14.19
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.7430555555555556,
+     "bal_acc": 0.7430555555555556,
+     "auc": 0.8481867283950617,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 125.7,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 8,
+  "records": [
+   {
+    "subject": 8,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.8402777777777778,
+     "bal_acc": 0.8402777777777777,
+     "auc": 0.9313271604938272,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.8402777777777778,
+      "bal_acc": 0.8402777777777777,
+      "auc": 0.9313271604938272,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.8402777777777778,
+      "bal_acc": 0.8402777777777777,
+      "auc": 0.931712962962963,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 18.95,
+     "int8_ms_1thread": 13.67
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.7847222222222222,
+     "bal_acc": 0.7847222222222222,
+     "auc": 0.8661265432098766,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 126.1,
+  "device": "cuda"
+ },
+ {
+  "part": "mi2_cbramod",
+  "subject": 9,
+  "records": [
+   {
+    "subject": 9,
+    "seed": 0,
+    "n_classes": 2,
+    "loso_cbramod": {
+     "acc": 0.6805555555555556,
+     "bal_acc": 0.6805555555555556,
+     "auc": 0.8059413580246915,
+     "n": 144
+    },
+    "quant_loso_cbramod": {
+     "fp32": {
+      "acc": 0.6805555555555556,
+      "bal_acc": 0.6805555555555556,
+      "auc": 0.8059413580246915,
+      "n": 144
+     },
+     "fp32_kb": 74780.1,
+     "method": "dynamic PTQ int8 (nn.Linear weights)",
+     "int8": {
+      "acc": 0.6875,
+      "bal_acc": 0.6875,
+      "auc": 0.8078703703703703,
+      "n": 144
+     },
+     "int8_kb": 21771.6,
+     "fp32_ms_1thread": 19.3,
+     "int8_ms_1thread": 13.91
+    },
+    "loso_cbramod_scratch": {
+     "acc": 0.6111111111111112,
+     "bal_acc": 0.6111111111111112,
+     "auc": 0.7156635802469136,
+     "n": 144
+    }
+   }
+  ],
+  "wall_s": 125.9,
+  "device": "cuda"
+ }
+]

@@ -1,0 +1,31 @@
+# datasets and caches (download them with moabb; never commit EEG data except demo_assets/)
+mne_data/
+*.npz
+*.mat
+*.gdf
+*.edf
+results2_raw/
+results_smoke/
+results2_smoke/
+demo_assets_smoke/
+*.zip
+
+# third-party source (fetched from github.com/wjq-learning/CBraMod, MIT)
+cbramod_src/
+
+# logs
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+.modal.toml
+kaggle.json
+access_token

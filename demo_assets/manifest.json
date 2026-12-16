@@ -1,0 +1,208 @@
+{
+ "what": "Zero-calibration P300 yes/no decoder: one model per ALS patient, trained only on the other 7 patients",
+ "pipeline": "raw uV @256 Hz -> causal Butterworth band-pass 1-20 Hz, order 4, SOS, zero initial state -> for each flash onset t take samples [t, t+205), every 2nd -> x0.01 -> model",
+ "input": {
+  "name": "x",
+  "shape": [
+   1,
+   8,
+   103
+  ],
+  "dtype": "float32"
+ },
+ "output": {
+  "name": "logit",
+  "shape": [
+   1,
+   1
+  ],
+  "meaning": "target logit minus non-target logit; higher = this flash was attended"
+ },
+ "patients": [
+  {
+   "subject": 1,
+   "files": {
+    "model": "p300_S1.onnx",
+    "raw": "raw_S1.bin",
+    "meta": "raw_S1.json",
+    "model_int8_qdq": "p300_S1_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.7681942857142857,
+   "onnx_int8": {
+    "auc_test_half": 0.7683526530612246,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 2.194798469543457
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 9.5367431640625e-07,
+    "median_abs_diff": 1.7881393432617188e-07,
+    "auc_demo_pipeline": 0.811,
+    "auc_training_pipeline": 0.811
+   }
+  },
+  {
+   "subject": 2,
+   "files": {
+    "model": "p300_S2.onnx",
+    "raw": "raw_S2.bin",
+    "meta": "raw_S2.json",
+    "model_int8_qdq": "p300_S2_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.7696522448979591,
+   "onnx_int8": {
+    "auc_test_half": 0.7698971428571428,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 3.2765402793884277
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 7.152557373046875e-07,
+    "median_abs_diff": 1.7881393432617188e-07,
+    "auc_demo_pipeline": 0.8354999999999999,
+    "auc_training_pipeline": 0.8354999999999999
+   }
+  },
+  {
+   "subject": 3,
+   "files": {
+    "model": "p300_S3.onnx",
+    "raw": "raw_S3.bin",
+    "meta": "raw_S3.json",
+    "model_int8_qdq": "p300_S3_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.8523395918367347,
+   "onnx_int8": {
+    "auc_test_half": 0.8520179591836734,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 2.8262386322021484
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 9.5367431640625e-07,
+    "median_abs_diff": 1.7881393432617188e-07,
+    "auc_demo_pipeline": 0.788875,
+    "auc_training_pipeline": 0.788875
+   }
+  },
+  {
+   "subject": 4,
+   "files": {
+    "model": "p300_S4.onnx",
+    "raw": "raw_S4.bin",
+    "meta": "raw_S4.json",
+    "model_int8_qdq": "p300_S4_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.8349404081632654,
+   "onnx_int8": {
+    "auc_test_half": 0.8338857142857143,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 0.9557037353515625
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 9.5367431640625e-07,
+    "median_abs_diff": 2.2351741790771484e-07,
+    "auc_demo_pipeline": 0.806375,
+    "auc_training_pipeline": 0.806375
+   }
+  },
+  {
+   "subject": 5,
+   "files": {
+    "model": "p300_S5.onnx",
+    "raw": "raw_S5.bin",
+    "meta": "raw_S5.json",
+    "model_int8_qdq": "p300_S5_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.8035983673469389,
+   "onnx_int8": {
+    "auc_test_half": 0.8032244897959182,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 0.2984222173690796
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 6.854534149169922e-07,
+    "median_abs_diff": 1.1920928955078125e-07,
+    "auc_demo_pipeline": 0.76075,
+    "auc_training_pipeline": 0.76075
+   }
+  },
+  {
+   "subject": 6,
+   "files": {
+    "model": "p300_S6.onnx",
+    "raw": "raw_S6.bin",
+    "meta": "raw_S6.json",
+    "model_int8_qdq": "p300_S6_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.7708342857142857,
+   "onnx_int8": {
+    "auc_test_half": 0.7695493877551021,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 0.4212303161621094
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 7.152557373046875e-07,
+    "median_abs_diff": 1.1920928955078125e-07,
+    "auc_demo_pipeline": 0.754,
+    "auc_training_pipeline": 0.754
+   }
+  },
+  {
+   "subject": 7,
+   "files": {
+    "model": "p300_S7.onnx",
+    "raw": "raw_S7.bin",
+    "meta": "raw_S7.json",
+    "model_int8_qdq": "p300_S7_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.8224522448979593,
+   "onnx_int8": {
+    "auc_test_half": 0.8248718367346939,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 1.6627135276794434
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 1.0728836059570312e-06,
+    "median_abs_diff": 1.7881393432617188e-07,
+    "auc_demo_pipeline": 0.79925,
+    "auc_training_pipeline": 0.79925
+   }
+  },
+  {
+   "subject": 8,
+   "files": {
+    "model": "p300_S8.onnx",
+    "raw": "raw_S8.bin",
+    "meta": "raw_S8.json",
+    "model_int8_qdq": "p300_S8_int8.onnx"
+   },
+   "zero_cal_auc_test_half_seed0": 0.8283689795918366,
+   "onnx_int8": {
+    "auc_test_half": 0.8273404081632653,
+    "kb": 14.1,
+    "max_abs_diff_vs_fp32": 0.3781557083129883
+   },
+   "segment_check": {
+    "n_events": 240,
+    "n_target": 40,
+    "max_abs_diff_demo_vs_training_pipeline": 4.76837158203125e-07,
+    "median_abs_diff": 1.1920928955078125e-07,
+    "auc_demo_pipeline": 0.822375,
+    "auc_training_pipeline": 0.822375
+   }
+  }
+ ],
+ "attribution": "Dataset BNCI2014_008 (P300 speller, 8 ALS patients), Riccio et al. 2013, Front. Hum. Neurosci., doi 10.3389/fnhum.2013.00732, Fondazione Santa Lucia, distributed by BNCI Horizon 2020 under CC BY-NC-ND 4.0. Format converted only (float64 -> float32, .mat -> .bin), no changes to the signal values."
+}
