@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haan: a yes, decoded on the device</title>
+<meta name="description" content="Haan is an open brain-computer interface that decodes yes or no from EEG for people with ALS, with no calibration, entirely on the device.">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Haan home"><span class="dot"></span>haan <span class="deva">हाँ</span></a>
+  <nav>
+    <a href="#demo">Live decoder</a>
+    <a href="#results">Results</a>
+    <a href="#how">How it works</a>
+    <a id="codeLink" href="https://github.com/let-the-dreamers-rise/haan">Code</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow reveal">Open, non-invasive brain-computer interface</p>
+    <h1 class="reveal">A <em>yes</em>, from someone<br>who can no longer move.</h1>
+    <p class="lede reveal">Haan decodes yes or no from brain signals for people with ALS and locked-in syndrome. The model has never seen the person's brain before, and it runs entirely on the device: no calibration session, no cloud.</p>
+    <div class="hero-cta reveal">
+      <a class="btn primary" href="#demo">Run the live decoder</a>
+      <a class="btn ghost" href="#results">See the numbers</a>
+    </div>
+    <dl class="stats reveal">
+      <div><dt data-count="94" data-suffix="%">94%</dt><dd>right yes/no for people with ALS, zero calibration, 10 s per answer<br><span>98% at 13 s · calibrated: 97%</span></dd></div>
+      <div><dt>8 of 8</dt><dd>people with ALS decoded by a model that never saw them<br><span>AUC 0.76–0.85 per person, chance 0.50</span></dd></div>
+      <div><dt data-count="1.3" data-dec="1" data-suffix=" KB">1.3 KB</dt><dd>of decoder weights, int8, 1,330 parameters<br><span>est. 14–28 ms per flash on a 64 MHz chip</span></dd></div>
+      <div><dt data-count="0" data-suffix=" bytes">0 bytes</dt><dd>of brain signal sent anywhere<br><span>check it yourself below</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="demo" class="demo">
+    <div class="section-head reveal">
+      <p class="eyebrow">Live decoder · runs in this tab</p>
+      <h2>Ask a question. Watch a brain answer.</h2>
+      <p class="sub">A replay of real recordings from people with ALS. Two options flash. When a person focuses on one, their brain gives a small "that one!" response about 300 ms later. A model that has never seen this person reads it, flash by flash, until it is sure.</p>
+    </div>
+
+    <div class="console reveal">
+      <aside class="controls">
+        <div class="field">
+          <label>Patient <span class="hint">ALS, recorded at Fondazione Santa Lucia</span></label>
+          <div id="patients" class="chips" role="radiogroup" aria-label="Patient"></div>
+        </div>
+        <div class="field">
+          <label for="question">Question</label>
+          <select id="question">
+            <option>Are you in pain?</option>
+            <option>Do you want to sit up?</option>
+            <option>Should we call your daughter?</option>
+            <option>Is the room too cold?</option>
+            <option>Do you want music on?</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>The patient means <span class="hint">hidden from the decoder</span></label>
+          <div class="seg" role="radiogroup" aria-label="Intended answer">
+            <button class="on" data-intent="yes" role="radio" aria-checked="true">Yes</button>
+            <button data-intent="no" role="radio" aria-checked="false">No</button>
+            <button data-intent="random" role="radio" aria-checked="false">Surprise me</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Replay speed</label>
+          <div class="seg small" role="radiogroup" aria-label="Speed">
+            <button class="on" data-speed="1" role="radio" aria-checked="true">Real time</button>
+            <button data-speed="4" role="radio" aria-checked="false">4×</button>
+          </div>
+        </div>
+        <button id="run" class="btn primary wide" disabled>Loading decoder…</button>
+        <p id="loadNote" class="micro"></p>
+      </aside>
+
+      <div class="stage">
+        <p id="qText" class="qtext">Are you in pain?</p>
+        <div class="tiles">
+          <div class="tile yes" id="tileYes"><span class="big">Yes</span><span class="deva">हाँ</span><canvas class="erp" id="erpYes" width="300" height="80" aria-hidden="true"></canvas></div>
+          <div class="tile no" id="tileNo"><span class="big">No</span><span class="deva">नहीं</span><canvas class="erp" id="erpNo" width="300" height="80" aria-hidden="true"></canvas></div>
+        </div>
+        <div class="meter" aria-label="Evidence">
+          <span class="end">No</span>
+          <div class="track"><div class="thr l"></div><div class="thr r"></div><div class="mid"></div><div id="needle" class="needle"></div></div>
+          <span class="end">Yes</span>
+        </div>
+        <div id="verdict" class="verdict" aria-live="polite"></div>
+        <canvas id="eeg" class="eeg" width="1200" height="220" aria-label="Filtered EEG stream"></canvas>
+        <div class="telemetry">
+          <div><span id="tFlash">0</span><label>flashes</label></div>
+          <div><span id="tSec">0.0 s</span><label>to answer</label></div>
+          <div><span id="tMs">–</span><label>per flash</label></div>
+          <div class="net"><span id="tNet">0</span><label>requests sent</label></div>
+          <div><span id="tAcc">–</span><label>correct this session</label></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine reveal">Replay of real recordings from BNCI 2014-008 (8 people with ALS). Each flash of the option the person attends is drawn from their recorded target flashes, and the other option from their non-target flashes. The decoder only sees raw signal; it never sees which is which. Filtering, windowing and inference all happen in this tab.</p>
+  </section>
+
+  <section class="proof">
+    <div class="proof-card reveal">
+      <h3>Don't trust us. Check.</h3>
+      <ol>
+        <li>Open your browser's developer tools and go to the Network tab.</li>
+        <li>Press <strong>Run</strong> above, as many times as you like.</li>
+        <li>Nothing is sent. You can even turn off Wi-Fi first; it still works.</li>
+      </ol>
+      <p>Neural data is the most private data there is. In Haan, "it stays on the device" is a test anyone can run, not a promise in a privacy policy.</p>
+    </div>
+  </section>
+
+  <section id="results" class="results">
+    <div class="section-head reveal">
+      <p class="eyebrow">Results · public data, reproducible</p>
+      <h2>No calibration, almost no loss.</h2>
+      <p class="sub">Leave-one-person-out: the model is trained on everyone else and tested on someone it has never seen. Calibrated baseline: trained on that person's own first session.</p>
+    </div>
+    <figure class="card wide reveal">
+      <figcaption>Answering yes or no, 8 people with ALS: accuracy against seconds per answer (each includes the recording's 8 s pause between selections)</figcaption>
+      <div id="chartYN" class="lines"></div>
+    </figure>
+    <div class="cards">
+      <figure class="card reveal">
+        <figcaption>Yes/no (imagined left vs right hand), 9 people, eye signals removed</figcaption>
+        <div id="chartMI" class="bars"></div>
+      </figure>
+      <figure class="card reveal">
+        <figcaption>"That one!" response (P300), 8 people with ALS, single flash, AUC</figcaption>
+        <div id="chartP300" class="bars"></div>
+      </figure>
+      <figure class="card reveal">
+        <figcaption>Every person with ALS, decoded with no calibration (AUC per patient)</figcaption>
+        <div id="chartPatients" class="dots"></div>
+      </figure>
+    </div>
+    <div class="callout reveal">
+      <h3>We caught our own inflated number, and we show what didn't work.</h3>
+      <p>Our first motor-imagery yes/no result was 84%. Then we checked the eye channels: left and right cues make people glance left and right, and eye movements alone decoded the answer 81% of the time. A locked-in person can't move their eyes, so we removed those signals and re-ran everything. The honest number is 81% with no calibration, against 79% calibrated.</p>
+      <p>Limits, stated plainly: four-way choices drop to 59% without calibration (64% calibrated). Adapting silently to a new person without labels did not help the ALS decoder at all; learning from answers the person confirms did, closing nearly the whole gap within nine minutes. A 75 MB pretrained foundation model did not beat our 1,330-parameter one. The yes/no numbers come from a 6-by-6 speller recording, so a live two-option test is the next step.</p>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Raw signal in, a yes out. All on the device.</h2>
+    </div>
+    <ol class="pipeline">
+      <li class="reveal"><span>01</span><h4>8 electrodes</h4><p>Raw EEG at 256 Hz, the montage a low-cost headband can carry.</p></li>
+      <li class="reveal"><span>02</span><h4>Causal filter</h4><p>1–20 Hz Butterworth, sample by sample, as a chip would run it.</p></li>
+      <li class="reveal"><span>03</span><h4>0.8 s per flash</h4><p>The window where the "that one!" response lives.</p></li>
+      <li class="reveal"><span>04</span><h4>1.3 KB decoder</h4><p>EEGNet trained on other people. No calibration.</p></li>
+      <li class="reveal"><span>05</span><h4>Evidence adds up</h4><p>Stops as soon as it is sure. Then: yes.</p></li>
+    </ol>
+  </section>
+
+  <section id="code" class="code">
+    <div class="code-card reveal">
+      <h3>Open, end to end</h3>
+      <p>Code, trained models and every number on this page are reproducible from public datasets, under Apache-2.0.</p>
+      <a id="repoLink" class="btn ghost" href="https://github.com/let-the-dreamers-rise/haan">Code, models and results on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Haan is an open project by Ashwin Goyal. Data: BNCI 2014-008, Riccio et al. 2013 (<a href="https://doi.org/10.3389/fnhum.2013.00732">doi:10.3389/fnhum.2013.00732</a>), Fondazione Santa Lucia, Rome, licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Signal values are shared unchanged; only the file format was converted. BCI Competition IV-2a (Graz University of Technology) for the motor-imagery results. Not a medical device.</p>
+</footer>
+
+<script src="vendor/ort.wasm.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
