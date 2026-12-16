@@ -42,7 +42,7 @@ modal run modal_app.py --parts mi_eog  # exp1: eye-movement control
 python make_report.py                  # -> results/tables.md
 modal run --detach modal_app2.py::main # exp2: E4 adaptation, E5 speller/ITR, E7 export (~15 min)
 modal volume get mozilla-exp1-cache /results2/ results2_raw/
-python collect2.py                     # -> results2/*.json, demo_assets/, demo_assets.zip
+python collect2.py                     # -> results2/*.json, demo/assets/, demo/assets.zip
 python make_report2.py                 # -> results2/tables2.md
 ```
 
@@ -61,16 +61,16 @@ If your Modal client is older than the workspace image builder, set `MODAL_IMAGE
 | `bci/speller.py` | Yes/no and 6x6 selection accuracy, Wolpaw ITR |
 | `bci/export.py` | ONNX fp32 / int8 QDQ export, MCU cost estimate, browser-demo files and their independent check |
 | `modal_app.py`, `modal_app2.py` | Modal entry points for exp1 / exp2 |
-| `demo_assets/` | Per-patient ONNX models + verbatim 90 s raw segments for an in-browser demo (see below) |
+| `demo/assets/` | Per-patient ONNX models + verbatim 90 s raw segments for an in-browser demo (see below) |
 
 ## On-device pipeline (what the demo runs)
 
-Raw microvolts at 256 Hz, 8 channels (Fz Cz Pz Oz P3 P4 PO7 PO8) → causal 4th-order Butterworth band-pass 1–20 Hz (second-order sections, zero initial state) → for each flash at sample t, take samples [t, t+205), keep every 2nd (103 samples) → ×0.01 → model input `x` [1, 8, 103] → output `logit` [1, 1] = target minus non-target logit. Sum the logits of each option's flashes and pick the larger. `demo_assets/raw_S*.json` holds the filter coefficients and event list; `manifest.json` lists every file and the per-patient check.
+Raw microvolts at 256 Hz, 8 channels (Fz Cz Pz Oz P3 P4 PO7 PO8) → causal 4th-order Butterworth band-pass 1–20 Hz (second-order sections, zero initial state) → for each flash at sample t, take samples [t, t+205), keep every 2nd (103 samples) → ×0.01 → model input `x` [1, 8, 103] → output `logit` [1, 1] = target minus non-target logit. Sum the logits of each option's flashes and pick the larger. `demo/assets/raw_S*.json` holds the filter coefficients and event list; `manifest.json` lists every file and the per-patient check.
 
 ## Data and licences
 
 - Code: Apache-2.0 (`LICENSE`).
-- **BNCI2014_008** (P300 speller, 8 ALS patients): Riccio et al. 2013, *Front. Hum. Neurosci.*, doi:10.3389/fnhum.2013.00732, Fondazione Santa Lucia, via BNCI Horizon 2020, **CC BY-NC-ND 4.0**. `demo_assets/raw_S*.bin` are verbatim excerpts: format converted only (float64 → float32), no changes to the signal values. No filtered or derived EEG is redistributed.
+- **BNCI2014_008** (P300 speller, 8 ALS patients): Riccio et al. 2013, *Front. Hum. Neurosci.*, doi:10.3389/fnhum.2013.00732, Fondazione Santa Lucia, via BNCI Horizon 2020, **CC BY-NC-ND 4.0**. `demo/assets/raw_S*.bin` are verbatim excerpts: format converted only (float64 → float32), no changes to the signal values. No filtered or derived EEG is redistributed.
 - **BNCI2014_001** (BCI Competition IV 2a) and **BNCI2014_009**: downloaded at run time from BNCI Horizon 2020 through MOABB; not redistributed here. See each dataset's page for its licence.
 - CBraMod (Wang et al., ICLR 2025): code MIT, weights from huggingface.co/weighting666/CBraMod (Apache-2.0); not redistributed here.
 

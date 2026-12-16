@@ -1,9 +1,9 @@
 """Assemble exp2 results fetched from the Modal volume (stdlib only).
 
     modal volume get mozilla-exp1-cache results2 results2_raw
-    python collect2.py [results2_raw/results2] [results2] [demo_assets]
+    python collect2.py [results2_raw/results2] [results2] [demo/assets]
 
-Writes results2/<part>.json (blobs stripped) and demo_assets/ + demo_assets.zip.
+Writes results2/<part>.json (blobs stripped) and demo/assets/ + demo/assets.zip.
 """
 import base64
 import glob
@@ -15,7 +15,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "results2_raw")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "results2")
-DEMO = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "demo_assets")
+DEMO = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, "demo", "assets")
 
 
 def write_demo(rows, out_dir):
