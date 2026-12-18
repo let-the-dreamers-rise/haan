@@ -77,3 +77,7 @@ Raw microvolts at 256 Hz, 8 channels (Fz Cz Pz Oz P3 P4 PO7 PO8) → causal 4th-
 ## Status
 
 Research prototype; not a medical device. Nothing here has been tested with a patient or on a microcontroller yet. The next step is a live 2-option test on open hardware (OpenBCI-class, 8 channels).
+
+## Live demo
+
+`demo/` is a static page (no build step) that runs the whole pipeline in the browser with onnxruntime-web (vendored, MIT, see `demo/vendor/NOTICE.txt`): it loads the 8 verbatim raw segments and per-patient models once, then filters, windows and decodes in the tab and sends nothing. The yes/no replay draws the attended option's flashes from the patient's recorded target flashes and the other option's from non-target flashes; the decoder sees only the raw signal. Run it locally with `cd demo && python -m http.server` and open http://localhost:8000.
